@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户反馈管理</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <svg class="sidebar-logo" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="sidebar-title">反馈中心</span>
+        </div>
+        <div class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="feedback">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>反馈管理</span>
+            </a>
+            <a href="#" class="nav-item" data-page="stats">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>数据统计</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="page-feedback" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">反馈管理</h1>
+                <button class="btn btn-primary" id="btn-toggle-form">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    新建反馈
+                </button>
+            </div>
+
+            <div class="form-card" id="form-card" style="display:none;">
+                <h2 class="form-title">录入客户反馈</h2>
+                <form id="feedback-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>客户名称</label>
+                            <input type="text" id="f-customer" required placeholder="输入客户名称">
+                        </div>
+                        <div class="form-group">
+                            <label>反馈渠道</label>
+                            <select id="f-channel" required>
+                                <option value="">请选择渠道</option>
+                                <option value="邮件">邮件</option>
+                                <option value="微信">微信</option>
+                                <option value="电话">电话</option>
+                                <option value="工单">工单</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>紧急程度</label>
+                            <select id="f-urgency" required>
+                                <option value="">请选择紧急程度</option>
+                                <option value="低">低</option>
+                                <option value="中">中</option>
+                                <option value="高">高</option>
+                                <option value="紧急">紧急</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>功能模块</label>
+                            <input type="text" id="f-module" required placeholder="如：登录、支付、报表" list="module-list">
+                            <datalist id="module-list"></datalist>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>反馈内容</label>
+                        <textarea id="f-content" required placeholder="详细描述客户反馈的问题..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">提交反馈</button>
+                        <button type="button" class="btn btn-ghost" id="btn-cancel-form">取消</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>紧急程度</label>
+                    <select id="filter-urgency">
+                        <option value="">全部</option>
+                        <option value="紧急">紧急</option>
+                        <option value="高">高</option>
+                        <option value="中">中</option>
+                        <option value="低">低</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>功能模块</label>
+                    <select id="filter-module">
+                        <option value="">全部</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>标签</label>
+                    <select id="filter-tag">
+                        <option value="">全部</option>
+                    </select>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="btn-clear-filter">清除筛选</button>
+            </div>
+
+            <div id="feedback-list" class="feedback-list">
+                <div class="empty-state">暂无反馈数据</div>
+            </div>
+        </div>
+
+        <div id="page-stats" class="page">
+            <div class="page-header">
+                <h1 class="page-title">数据统计</h1>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card stat-this-week">
+                    <div class="stat-label">本周新增</div>
+                    <div class="stat-value" id="stat-this-week">0</div>
+                </div>
+                <div class="stat-card stat-last-week">
+                    <div class="stat-label">上周新增</div>
+                    <div class="stat-value" id="stat-last-week">0</div>
+                </div>
+                <div class="stat-card stat-change">
+                    <div class="stat-label">周环比变化</div>
+                    <div class="stat-value" id="stat-change">0</div>
+                    <div class="stat-trend" id="stat-trend"></div>
+                </div>
+                <div class="stat-card stat-total">
+                    <div class="stat-label">反馈总量</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">紧急程度分布</h3>
+                    <div id="chart-urgency" class="chart-container"></div>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">模块反馈数量</h3>
+                    <div id="chart-modules" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="tag-modal">
+            <div class="modal-header">
+                <h3>管理标签</h3>
+                <button class="btn-icon" id="btn-close-modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tag-input-group">
+                    <input type="text" id="tag-input" placeholder="输入标签名称，回车添加" list="tag-suggestions">
+                    <datalist id="tag-suggestions"></datalist>
+                    <button class="btn btn-primary btn-sm" id="btn-add-tag">添加</button>
+                </div>
+                <div id="current-tags" class="current-tags"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
